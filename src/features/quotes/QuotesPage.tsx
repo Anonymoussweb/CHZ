@@ -27,7 +27,7 @@ export default function QuotesPage() {
   return (
     <div className="min-h-full bg-gradient-to-b from-[#1d1707] via-ink to-ink">
       {/* Sticky header: title + search + tabs */}
-      <div className="sticky top-0 z-10 bg-gradient-to-b from-[#1d1707] to-ink px-4 pt-5">
+      <div className="sticky top-0 z-10 bg-gradient-to-b from-[#1d1707] to-ink px-4 pt-[calc(env(safe-area-inset-top,0px)+1.25rem)]">
         <div className="flex items-center gap-3">
           <h1 className="text-2xl font-extrabold text-white">Quotes</h1>
           <div className="flex flex-1 items-center gap-2 rounded-full bg-white/5 px-4 py-2">

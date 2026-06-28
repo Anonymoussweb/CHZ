@@ -8,7 +8,7 @@ import { ASSET_SUMMARY, ACCOUNTS } from "./data";
 export default function AssetsPage() {
   return (
     <div className="min-h-full bg-gradient-to-b from-[#1d1707] via-ink to-ink">
-      <header className="px-5 pb-2 pt-5">
+      <header className="px-5 pb-2 pt-[calc(env(safe-area-inset-top,0px)+1.25rem)]">
         <h1 className="text-2xl font-extrabold">
           <span className="text-white">My </span>
           <span className="text-gold">Assets</span>

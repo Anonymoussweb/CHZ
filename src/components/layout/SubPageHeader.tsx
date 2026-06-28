@@ -19,7 +19,7 @@ export default function SubPageHeader({ title, transparent, right }: SubPageHead
   return (
     <header
       className={[
-        "sticky top-0 z-20 grid grid-cols-[auto_1fr_auto] items-center px-4 py-4",
+        "sticky top-0 z-20 grid grid-cols-[auto_1fr_auto] items-center px-4 pb-4 pt-[calc(env(safe-area-inset-top,0px)+1rem)]",
         transparent ? "bg-transparent" : "bg-ink",
       ].join(" ")}
     >

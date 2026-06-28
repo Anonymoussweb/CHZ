@@ -7,7 +7,7 @@ import { NAV_ITEMS } from "@/config/navigation";
 export default function BottomNav() {
   return (
     <nav className="absolute inset-x-0 bottom-0 z-20 border-t border-white/5 bg-[#1b1b1b]/95 backdrop-blur">
-      <ul className="flex items-stretch justify-around px-2 pb-[env(safe-area-inset-bottom)] pt-2">
+      <ul className="flex items-stretch justify-around px-2 pb-[calc(env(safe-area-inset-bottom,0px)+0.5rem)] pt-2">
         {NAV_ITEMS.map(({ path, label, icon: Icon }) => (
           <li key={path} className="flex-1">
             <NavLink

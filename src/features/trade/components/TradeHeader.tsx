@@ -28,7 +28,7 @@ export default function TradeHeader() {
   const up = change >= 0;
 
   return (
-    <div className="px-4 pt-4">
+    <div className="px-4 pt-[calc(env(safe-area-inset-top,0px)+1rem)]">
       <div className="flex items-start justify-between">
         <div>
           <div className="flex items-center gap-2">
