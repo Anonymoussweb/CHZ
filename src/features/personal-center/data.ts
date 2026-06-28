@@ -37,6 +37,7 @@ export const MENU_ITEMS: MenuItem[] = [
   { key: "support", label: "Online Service" },
   { key: "platform", label: "Platform Introduction" },
   { key: "help", label: "Help Center" },
+  { key: "install", label: "Download App" },
   { key: "clear-cache", label: "Clear Cache" },
   { key: "logout", label: "Log Out" },
 ];

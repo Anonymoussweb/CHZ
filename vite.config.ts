@@ -11,6 +11,10 @@ export default defineConfig({
     VitePWA({
       registerType: "autoUpdate",
 
+      // Enable the service worker during `npm run dev` too, so the install
+      // prompt can appear on localhost while developing.
+      devOptions: { enabled: true },
+
       includeAssets: ["favicon.ico", "apple-touch-icon.png"],
 
       manifest: {
@@ -18,8 +22,8 @@ export default defineConfig({
         short_name: "CHZ Exchange",
         description: "CHZ Exchange",
 
-        theme_color: "#ffffff",
-        background_color: "#ffffff",
+        theme_color: "#0a0a0a",
+        background_color: "#0a0a0a",
 
         display: "standalone",
         orientation: "portrait",

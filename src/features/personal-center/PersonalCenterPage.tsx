@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import SubPageHeader from "@/components/layout/SubPageHeader";
 import Toggle from "@/components/common/Toggle";
 import { useToast } from "@/components/common/Toast";
+import useInstallPrompt from "@/hooks/useInstallPrompt";
 import ProfileCard from "./components/ProfileCard";
 import { USER_PROFILE, MENU_ITEMS } from "./data";
 
@@ -13,9 +14,19 @@ import { USER_PROFILE, MENU_ITEMS } from "./data";
 export default function PersonalCenterPage() {
   const navigate = useNavigate();
   const { showToast } = useToast();
+  const { promptInstall } = useInstallPrompt();
   const [demoEnabled, setDemoEnabled] = useState(false);
 
-  const handleMenuClick = (key: string) => {
+  const handleMenuClick = async (key: string) => {
+    if (key === "install") {
+      const result = await promptInstall();
+      if (result === "unavailable") {
+        showToast("Open browser menu → Add to Home Screen");
+      } else if (result === "accepted") {
+        showToast("Installing app...");
+      }
+      return;
+    }
     if (key === "logout") {
       localStorage.removeItem("chz_logged_in");
       localStorage.removeItem("chz_user");

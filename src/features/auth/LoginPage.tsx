@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Check, Loader2 } from "lucide-react";
+import { ArrowLeft, Check, Loader2, Download } from "lucide-react";
 import { useToast } from "@/components/common/Toast";
 import { USER_PROFILE } from "@/features/personal-center/data";
+import useInstallPrompt from "@/hooks/useInstallPrompt";
 
 type Method = "mail" | "phone";
 
@@ -13,6 +14,7 @@ const ALLOWED_PASSWORD = "Azhar123.@dbs";
 export default function LoginPage() {
   const navigate = useNavigate();
   const { showToast } = useToast();
+  const { installed, promptInstall } = useInstallPrompt();
 
   const [method, setMethod] = useState<Method>("mail");
   const [account, setAccount] = useState("");
@@ -21,6 +23,15 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
 
   const isMail = method === "mail";
+
+  const handleInstall = async () => {
+    const result = await promptInstall();
+    if (result === "unavailable") {
+      showToast("Open browser menu → Add to Home Screen");
+    } else if (result === "accepted") {
+      showToast("Installing app...");
+    }
+  };
 
   const handleLogin = () => {
     if (loading) return;
@@ -149,6 +160,16 @@ export default function LoginPage() {
       >
         Sign Up Now
       </button>
+
+      {!installed && (
+        <button
+          onClick={handleInstall}
+          className="mt-4 flex w-full items-center justify-center gap-2 rounded-full border border-gold/60 py-3.5 text-sm font-bold text-gold transition-colors active:bg-gold/10"
+        >
+          <Download size={16} />
+          Download App
+        </button>
+      )}
     </div>
   );
 }
